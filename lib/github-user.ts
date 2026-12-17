@@ -1,3 +1,11 @@
+import {
+  getLanguageColor,
+  normalizeWebsiteUrl,
+  type LanguageStat,
+} from "@/lib/github-shared";
+
+export type { LanguageStat };
+
 export interface UserProfile {
   name: string | null;
   login: string;
@@ -13,13 +21,6 @@ export interface UserProfile {
   websiteUrl: string | null;
   bio: string | null;
   twitterUsername: string | null;
-}
-
-export interface LanguageStat {
-  name: string;
-  count: number;
-  percentage: number;
-  color: string;
 }
 
 export interface PinnedRepoItem {
@@ -86,49 +87,6 @@ export interface GitHubPublicEventApiResponse {
   };
 }
 
-const LANGUAGE_PALETTE = [
-  "#8B5CF6", // Primary Purple
-  "#3B82F6", // Electric Blue
-  "#06B6D4", // Info Cyan
-  "#22C55E", // Success Green
-  "#F59E0B", // Warning Amber
-  "#EF4444", // Error Red
-  "#EC4899",
-  "#14B8A6",
-];
-
-const KNOWN_LANGUAGE_COLORS: Record<string, string> = {
-  TypeScript: "#3B82F6",
-  JavaScript: "#F59E0B",
-  Python: "#22C55E",
-  Rust: "#EF4444",
-  Go: "#06B6D4",
-  C: "#8B5CF6",
-  "C++": "#EC4899",
-  Java: "#F97316",
-  Shell: "#14B8A6",
-};
-
-export function normalizeWebsiteUrl(rawUrl: string | null): string | null {
-  if (!rawUrl) return null;
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return null;
-
-  const candidate = /^https?:\/\//i.test(trimmed)
-    ? trimmed
-    : `https://${trimmed}`;
-
-  try {
-    const parsed = new URL(candidate);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.toString();
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 export function buildLanguageStats(
   repos: GitHubRepoApiResponse[]
 ): LanguageStat[] {
@@ -152,9 +110,7 @@ export function buildLanguageStats(
       name,
       count,
       percentage: Number(((count / total) * 100).toFixed(1)),
-      color:
-        KNOWN_LANGUAGE_COLORS[name] ??
-        LANGUAGE_PALETTE[index % LANGUAGE_PALETTE.length],
+      color: getLanguageColor(name, index),
     }));
 }
 

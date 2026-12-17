@@ -15,11 +15,23 @@ import type { LanguageStat } from "@/lib/github-user";
 
 interface LanguagesCardProps {
   languages: LanguageStat[];
+  subtitle?: string;
+  emptyMessage?: string;
+  formatCount?: (count: number) => string;
 }
 
 type LanguageViewMode = "bars" | "chart";
 
-export default function LanguagesCard({ languages }: LanguagesCardProps) {
+function defaultFormatCount(count: number): string {
+  return `${count} ${count === 1 ? "repo" : "repos"}`;
+}
+
+export default function LanguagesCard({
+  languages,
+  subtitle = "Distribution across public repositories",
+  emptyMessage = "No language metadata available for this user's repositories.",
+  formatCount = defaultFormatCount,
+}: LanguagesCardProps) {
   const [viewMode, setViewMode] = useState<LanguageViewMode>("bars");
   const [focusedLanguage, setFocusedLanguage] = useState<string | null>(null);
 
@@ -48,7 +60,7 @@ export default function LanguagesCard({ languages }: LanguagesCardProps) {
             <span>Top Languages</span>
           </h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            Distribution across public repositories
+            {subtitle}
           </p>
         </div>
 
@@ -90,7 +102,7 @@ export default function LanguagesCard({ languages }: LanguagesCardProps) {
       {/* Content */}
       {languages.length === 0 ? (
         <div className="mt-6 flex flex-1 items-center justify-center rounded-lg border border-dashed border-border bg-card/40 p-8 text-center text-sm text-muted-foreground">
-          No language metadata available for this user&apos;s repositories.
+          {emptyMessage}
         </div>
       ) : viewMode === "bars" ? (
         <div className="mt-5 space-y-4">
@@ -125,7 +137,7 @@ export default function LanguagesCard({ languages }: LanguagesCardProps) {
                     <span>{lang.name}</span>
                   </span>
                   <span className="text-muted-foreground">
-                    {lang.count} {lang.count === 1 ? "repo" : "repos"} ·{" "}
+                    {formatCount(lang.count)} ·{" "}
                     <span className="font-semibold text-foreground">
                       {lang.percentage}%
                     </span>
@@ -219,7 +231,7 @@ export default function LanguagesCard({ languages }: LanguagesCardProps) {
                         : null;
                     return [
                       count !== null
-                        ? `${value}% (${count} ${count === 1 ? "repo" : "repos"})`
+                        ? `${value}% (${formatCount(count)})`
                         : `${value}%`,
                       item?.payload?.name ?? "Share",
                     ];
