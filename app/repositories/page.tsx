@@ -1,8 +1,12 @@
+import { Suspense } from "react";
+import RepositoryDashboardClient, {
+  RepositoryDashboardSkeleton,
+} from "@/components/repositories/RepositoryDashboardClient";
 
-export default function RepositoryDashboard(){
-    return(
-        <article>
-            <p>Repository</p>
-        </article>
-    )
+export default function RepositoryDashboardPage() {
+  return (
+    <Suspense fallback={<RepositoryDashboardSkeleton />}>
+      <RepositoryDashboardClient />
+    </Suspense>
+  );
 }
