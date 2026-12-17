@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type SubmitEvent } from "react";
+import {
+  LuCrosshair,
+  LuFolderGit2,
+  LuSearch,
+  LuUser,
+  LuX,
+} from "react-icons/lu";
 
 type SearchTabId = "repository" | "user";
 
@@ -31,7 +38,7 @@ export default function Navbar() {
   const currentTab =
     SEARCH_TABS.find((tab) => tab.id === activeTab) ?? SEARCH_TABS[0];
 
-  function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSearchSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
   }
 
@@ -49,40 +56,24 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 h-fit w-full shrink-0 border-b border-slate-800/90 bg-slate-950/95 text-slate-100 backdrop-blur-md">
+    <header className="sticky top-0 z-50 h-fit w-full shrink-0 border-b border-border bg-surface text-foreground">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-8">
         {/* Brand Logo */}
         <div className="flex items-center justify-between lg:shrink-0">
           <Link
             href="/"
             aria-label="DevScope – GitHub Intelligence Platform"
-            className="group flex min-w-0 items-center gap-3.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+            className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/40 bg-gradient-to-br from-cyan-500/20 via-slate-900 to-indigo-500/20 text-cyan-300 shadow-sm shadow-cyan-500/15 transition group-hover:border-cyan-400/70 group-hover:text-cyan-200 sm:h-11 sm:w-11">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-6 w-6"
-              >
-                <circle cx="12" cy="12" r="8" />
-                <circle cx="12" cy="12" r="3" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-              </svg>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground transition group-hover:border-primary sm:h-11 sm:w-11">
+              <LuCrosshair aria-hidden="true" className="h-6 w-6" />
             </span>
 
             <span className="flex min-w-0 flex-col">
-              <span className="truncate text-xl font-bold tracking-tight text-white sm:text-2xl">
+              <span className="truncate text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 DevScope
               </span>
-              <span className="truncate text-xs font-medium text-slate-300 sm:text-sm">
+              <span className="truncate text-xs font-medium text-muted-foreground sm:text-sm">
                 GitHub Intelligence Platform
               </span>
             </span>
@@ -96,7 +87,7 @@ export default function Navbar() {
             <div
               role="tablist"
               aria-label="Search mode"
-              className="grid w-full grid-cols-2 border-b border-slate-800 md:inline-flex md:w-auto md:rounded-xl md:border md:border-slate-700/80 md:bg-slate-900 md:p-1"
+              className="grid w-full grid-cols-2 border-b border-border md:inline-flex md:w-auto md:rounded-lg md:border md:border-border md:bg-app-bg md:p-1"
             >
               {SEARCH_TABS.map((tab, index) => {
                 const isSelected = tab.id === activeTab;
@@ -111,39 +102,22 @@ export default function Navbar() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveTab(tab.id)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`inline-flex cursor-pointer items-center justify-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:text-base md:rounded-lg md:border md:py-2 ${
+                    className={`inline-flex cursor-pointer items-center justify-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric sm:text-base md:rounded-md md:border-b-0 md:py-1.5 ${
                       isSelected
-                        ? "border-cyan-400 bg-cyan-500/10 text-cyan-200 md:border-cyan-400/40 md:bg-gradient-to-r md:from-cyan-500/25 md:to-indigo-500/25 md:shadow-sm"
-                        : "border-transparent text-slate-300 hover:bg-slate-900/70 hover:text-white md:hover:bg-slate-800/80"
+                        ? "border-primary bg-card text-foreground md:bg-card md:text-foreground"
+                        : "border-transparent text-muted-foreground hover:bg-card/40 hover:text-foreground md:hover:bg-card/50"
                     }`}
                   >
                     {tab.id === "repository" ? (
-                      <svg
+                      <LuFolderGit2
                         aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
                         className="h-4 w-4 shrink-0 sm:h-5 sm:w-5"
-                      >
-                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                      </svg>
+                      />
                     ) : (
-                      <svg
+                      <LuUser
                         aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
                         className="h-4 w-4 shrink-0 sm:h-5 sm:w-5"
-                      >
-                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                        <circle cx="12" cy="7" r="4" />
-                      </svg>
+                      />
                     )}
                     <span>{tab.label}</span>
                   </button>
@@ -162,21 +136,9 @@ export default function Navbar() {
             <label htmlFor="navbar-search-input" className="sr-only">
               Search {currentTab.label}
             </label>
-            <div className="flex w-full items-center rounded-xl border border-slate-700/90 bg-slate-900 transition focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-400/25">
-              <span className="pointer-events-none pl-3.5 text-slate-300">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
+            <div className="flex w-full items-center rounded-lg border border-border bg-card transition focus-within:border-electric focus-within:ring-1 focus-within:ring-electric">
+              <span className="pointer-events-none pl-3.5 text-muted-foreground">
+                <LuSearch aria-hidden="true" className="h-5 w-5" />
               </span>
 
               <input
@@ -187,7 +149,7 @@ export default function Navbar() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={currentTab.placeholder}
                 aria-label={`Search ${currentTab.label.toLowerCase()}`}
-                className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-base text-white placeholder:text-slate-400 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
 
               {query.length > 0 && (
@@ -195,27 +157,15 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search query"
-                  className="mr-1 inline-flex cursor-pointer items-center justify-center rounded-md p-1.5 text-slate-300 transition hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-cyan-400"
+                  className="mr-1 inline-flex cursor-pointer items-center justify-center rounded-md p-1.5 text-muted-foreground transition hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-electric"
                 >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
+                  <LuX aria-hidden="true" className="h-4 w-4" />
                 </button>
               )}
 
               <button
                 type="submit"
-                className="m-1.5 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                className="m-1.5 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md bg-electric px-4 py-2 text-sm font-medium text-white transition hover:bg-electric/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
               >
                 Search
               </button>
