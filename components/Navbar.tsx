@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, type KeyboardEvent, type SubmitEvent } from "react";
 import {
   LuCrosshair,
@@ -32,14 +33,34 @@ const SEARCH_TABS: readonly SearchTabConfig[] = [
 ];
 
 export default function Navbar() {
-  const [activeTab, setActiveTab] = useState<SearchTabId>("repository");
+  const router = useRouter();
+  const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const [activeTab, setActiveTab] = useState<SearchTabId>(() =>
+    pathname.startsWith("/users") ? "user" : "repository"
+  );
   const [query, setQuery] = useState("");
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (pathname.startsWith("/users")) {
+      setActiveTab("user");
+    } else if (pathname.startsWith("/repositories")) {
+      setActiveTab("repository");
+    }
+  }
 
   const currentTab =
     SEARCH_TABS.find((tab) => tab.id === activeTab) ?? SEARCH_TABS[0];
 
   function handleSearchSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    const trimmedQuery = query.trim();
+    const baseRoute = activeTab === "user" ? "/users" : "/repositories";
+    const destination = trimmedQuery
+      ? `${baseRoute}?q=${encodeURIComponent(trimmedQuery)}`
+      : baseRoute;
+    router.push(destination);
   }
 
   function handleTabKeyDown(
