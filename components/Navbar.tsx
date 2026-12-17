@@ -16,6 +16,7 @@ type SearchTabId = "repository" | "user";
 interface SearchTabConfig {
   id: SearchTabId;
   label: string;
+  href: string;
   placeholder: string;
 }
 
@@ -23,11 +24,13 @@ const SEARCH_TABS: readonly SearchTabConfig[] = [
   {
     id: "repository",
     label: "Repository",
+    href: "/repositories",
     placeholder: "Search repositories (e.g. vercel/next.js)...",
   },
   {
     id: "user",
     label: "User",
+    href: "/users",
     placeholder: "Search GitHub users (e.g. torvalds)...",
   },
 ];
@@ -64,7 +67,7 @@ export default function Navbar() {
   }
 
   function handleTabKeyDown(
-    event: KeyboardEvent<HTMLButtonElement>,
+    event: KeyboardEvent<HTMLAnchorElement>,
     index: number
   ) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -73,7 +76,9 @@ export default function Navbar() {
       event.key === "ArrowRight"
         ? (index + 1) % SEARCH_TABS.length
         : (index - 1 + SEARCH_TABS.length) % SEARCH_TABS.length;
-    setActiveTab(SEARCH_TABS[nextIndex].id);
+    const nextTab = SEARCH_TABS[nextIndex];
+    setActiveTab(nextTab.id);
+    router.push(nextTab.href);
   }
 
   return (
@@ -113,9 +118,9 @@ export default function Navbar() {
               {SEARCH_TABS.map((tab, index) => {
                 const isSelected = tab.id === activeTab;
                 return (
-                  <button
+                  <Link
                     key={tab.id}
-                    type="button"
+                    href={tab.href}
                     role="tab"
                     id={`tab-${tab.id}`}
                     aria-selected={isSelected}
@@ -141,7 +146,7 @@ export default function Navbar() {
                       />
                     )}
                     <span>{tab.label}</span>
-                  </button>
+                  </Link>
                 );
               })}
             </div>
